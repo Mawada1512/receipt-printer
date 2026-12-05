@@ -3,28 +3,31 @@
 def validate_receipt(tax, products):
     """check the edge cases"""
     errors = []
-    if not products:
-        raise ValueError('provide products to print the receipt')
-    elif tax < 0:
+    if tax < 0:
         errors.append('tax can not be less than 0')
+    if not products:
+        errors.append('provide products to print the receipt')
     for name, data in products.items():
+        display_name = name
         if name == '':
             errors.append('product name can not be empty')
-            name = 'empty product'
+            display_name = 'empty product'
         if not data:
-            errors.append(f'please provide {name} data')
+            errors.append(f'please provide {display_name} data')
             continue
         for key in ('unit_price', 'quantity'):
             if key in data:
                 if data[key] <= 0:
-                    errors.append(f'{name} {key} can not be less than or equal 0')
+                    errors.append(f'{display_name} {key} can not be less than or equal 0')
             else:
-                errors.append(f'there is no {key} key in {name}')
-    if not errors:
-        return tax, products 
-    else:
+                errors.append(f'there is no {key} key in {display_name}')
+    if errors:
         raise ValueError('\n'.join(errors))
-
+    return tax, products 
+#validate_receipt(-5, {})                                           # expected: 2 messages
+#validate_receipt(10, {})                                           # expected: 1 message
+#validate_receipt(-5, {'milk': {'unit_price': 5, 'quantity': 2}})   # expected: 1 message
+validate_receipt(10, {'': {'unit_price': 5}})                      # expected: 2 messages (name + missing quantity)
 def calc_receipt(tax, products):
     """calculate receipt data"""
     valid_tax, valid_products = validate_receipt(tax, products)
@@ -62,5 +65,5 @@ def print_receipt(store_name, cashier_name, serial_number, tax, products):
     print(f"total = {calc_data['total']}")
 
 if __name__ == '__main__':
-    print_receipt('Hozaifa Store', 'Ahmed', 123, 20,{'': {'unit_price': 5, 'quantity': 2}})
+    print_receipt('Hozaifa Store', 'Ahmed', 123, -20,{})
 
