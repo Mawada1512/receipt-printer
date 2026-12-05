@@ -10,8 +10,10 @@ def validate_receipt(tax, products):
     for name, data in products.items():
         if name == '':
             errors.append('product name can not be empty')
-        elif not data:
-           errors.append(f'please provide {name} data')
+            name = 'empty product'
+        if not data:
+            errors.append(f'please provide {name} data')
+            continue
         for key in ('unit_price', 'quantity'):
             if key in data:
                 if data[key] <= 0:
@@ -60,5 +62,5 @@ def print_receipt(store_name, cashier_name, serial_number, tax, products):
     print(f"total = {calc_data['total']}")
 
 if __name__ == '__main__':
-    print_receipt('Hozaifa Store', 'Ahmed', 123, 20,{'milk': {'unit_price':10,'quantity':5}, 'fresh orange juice': {'unit_price':20,'quantity': 2}})
+    print_receipt('Hozaifa Store', 'Ahmed', 123, 20,{'': {'unit_price': 5, 'quantity': 2}})
 
